@@ -51,12 +51,12 @@ jobs:
         run: |
           git config --global user.name "harrylwc1"
           git config --global user.email "harrylwc1@gmail.com"
-          git add 8311.ics
+          git add 8311.ics 08311_roster_with_pattern.ics
           if git diff --staged --quiet; then
             echo "No changes to commit"
             echo "has_changes=false" >> $GITHUB_OUTPUT
           else
-            git commit -m "Update calendar: $(date '+%Y-%m-%d %H:%M:%S')"
+            git commit -m "Update calendar: $(date '+%Y-%m-%d %H:%M:%S')"f
             echo "has_changes=true" >> $GITHUB_OUTPUT
           fi
 
