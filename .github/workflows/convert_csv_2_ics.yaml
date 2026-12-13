@@ -34,17 +34,28 @@ jobs:
 
       # ---------- CSV 轉 iCal ----------
       - name: Convert CSV to iCal
+        env:
+          PASS: ${{ secrets.FILEUPLOAD }}
         run: |
           if [ ! -f csv2ical.py ]; then
             echo "❌ csv2ical.py 唔存在，請檢查倉庫！"
             exit 1
           fi
-          python3 csv2ical.py 08311_roster_with_pattern.csv 08311_roster_with_pattern.ics
+
+          # Check if 08311_roster_with_pattern.csv changed in the last commit, or if run manually
+          if git diff --name-only HEAD~1 HEAD | grep -q "^08311_roster_with_pattern\.csv$" || [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "🔄 偵測到 08311_roster_with_pattern.csv 有更新，開始轉換..."
+            python3 csv2ical.py 08311_roster_with_pattern.csv 08311_roster_with_pattern.ics
+          else
+            echo "⏭️ 08311_roster_with_pattern.csv 無變更，跳過轉換。"
+          fi
+
+          # Same check for google_cal_08311.csv (or keep it running unconditionally)
           python3 csv2ical.py google_cal_08311.csv 8311.ics
+
           echo "✅ 轉換完成"
-          #./copy_file.sh 8311.ics
-        env:
-           PASS: ${{ secrets.FILEUPLOAD }}
+
+    
       # ---------- Git 提交（如有變更） ----------
       - name: Git commit changes
         id: commit
