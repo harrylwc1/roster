@@ -39,6 +39,7 @@ jobs:
             echo "❌ csv2ical.py 唔存在，請檢查倉庫！"
             exit 1
           fi
+          python3 csv2ical.py 08311_roster_with_pattern.csv 08311_roster_with_pattern.ics
           python3 csv2ical.py google_cal_08311.csv 8311.ics
           echo "✅ 轉換完成"
           #./copy_file.sh 8311.ics
